@@ -70,5 +70,6 @@ for (const pathname of staticRoutes) {
 
 await mkdir(resolve(deployment, "api"), { recursive: true });
 await cp(resolve(root, "server/inquiry.php"), resolve(deployment, "api/inquiry.php"));
+await cp(resolve(root, "server/inquiry-guard.php"), resolve(deployment, "api/inquiry-guard.php"));
 
 console.log(`REG.RU deployment prepared at ${deployment}`);

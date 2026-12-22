@@ -63,6 +63,12 @@ test("server-renders the home page with service and construction images", async 
   assert.match(html, /Я ознакомлен\(а\) с/);
   assert.match(html, /Получить КП/);
   assert.match(html, /name="website"/);
+  assert.match(html, /<select(?=[^>]*name="facility")(?=[^>]*required)[^>]*>/);
+  assert.match(html, /Что нужно защитить от БПЛА/);
+  const guard = await readFile(new URL("../server/inquiry-guard.php", import.meta.url), "utf8");
+  for (const [, key, title] of html.matchAll(/<option value="([a-z]+)">([^<]+)<\/option>/g)) {
+    assert.ok(guard.includes(`'${key}' => '${title}'`));
+  }
   assert.match(html, /class="phone-input"[^>]*pattern=/);
   assert.match(html, /placeholder="\+7 \(___\) ___-__-__"/);
   assert.doesNotMatch(html, /Формат: \+7 900 000-00-00/);
